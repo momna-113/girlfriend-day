@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Girlfriend Day Tuba 💜</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffe6f2, #f9ccff);
+      color: #4a004a;
+    }
+
+    header {
+      background: linear-gradient(to right, #ff99cc, #cc66ff);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem 1.5rem;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      box-shadow: 0 4px 15px rgba(204, 102, 255, 0.4);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      animation: pulse 2.5s infinite;
+      text-shadow: 3px 3px #992699;
+    }
+
+    header p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #ffe6f9;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 3rem 1rem;
+    }
+
+    .gallery img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 4px solid #ffb3e6;
+      box-shadow: 0 8px 20px rgba(255, 102, 204, 0.4);
+      transition: transform 0.4s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    .quotes {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: #fff0f5;
+      color: #800080;
+      border-top: 2px dashed #cc66ff;
+      border-bottom: 2px dashed #cc66ff;
+    }
+
+    .quotes p {
+      font-size: 1.2rem;
+      margin: 1rem auto;
+      max-width: 600px;
+    }
+
+    .secret {
+      text-align: center;
+      margin: 3rem 1rem;
+    }
+
+    .secret button {
+      padding: 1rem 2rem;
+      background-color: #cc33cc;
+      color: white;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(204, 51, 204, 0.4);
+    }
+
+    .secret button:hover {
+      background-color: #a026a0;
+    }
+
+    .hidden-message {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+      color: #660066;
+      display: none;
+      animation: fadeIn 2s forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Happy Girlfriend Day 💜</h1>
+    <p>Tuba, you make purple skies and pink sunsets jealous 💫</p>
+  </header>
+
+  <div class="gallery">
+    <img src="images/tuba1.jpg" alt="tuba 1" />
+    <img src="images/tuba2.jpg" alt="tuba 2" />
+    <img src="images/tuba3.jpg" alt="tuba 3" />
+    <img src="images/tuba4.jpg" alt="tuba 4" />
+    <img src="images/tuba6.jpg" alt="Tuba 5" />
+  </div>
+
+  <div class="quotes">
+    <p>"You're not just my girlfriend — you're the poetry I never knew how to write."</p>
+    <p>"Every smile of yours lights up my whole sky like a pink aurora."</p>
+    <p>"I didn't believe in magic until you started loving me."</p>
+    <p>"You're the calm in my chaos, the anchor in my storm."</p>
+    <p>"You make the moon jealous with how much you glow in my life."</p>
+  </div>
+
+  <div class="secret">
+    <button onclick="showSecret(); throwConfetti();">Reveal Secret Message 💌</button>
+    <div class="hidden-message" id="secretMessage">
+      Tuba, you’re my secret peace in a loud world. You make life better — not perfect, but beautiful. 💞  
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas" style="position:fixed; top:0; left:0; pointer-events:none;"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function showSecret() {
+      document.getElementById("secretMessage").style.display = "block";
+    }
+
+    function throwConfetti() {
+      const duration = 2 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 7,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#cc33cc', '#ff66cc', '#e39edc']
+        });
+        confetti({
+          particleCount: 7,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#cc33cc', '#ff66cc', '#e39edc']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+  </script>
+</body>
+</html>
